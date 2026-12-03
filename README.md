@@ -80,6 +80,12 @@ custom_kw_extractor = yake.KeywordExtractor(
 keywords = custom_kw_extractor.extract_keywords(text)
 ```
 
+`features=None` enables all scoring features. To compare rankings without
+capitalisation, for example, pass `features=["wfreq", "wrel", "wpos", "wspread", "tf"]`.
+These names select frequency, context relatedness, position, spread across
+sentences and candidate term frequency, respectively; `wcase` is the
+capitalisation feature. This changes scoring, not the maximum n-gram size.
+
 #### Output
 The lower the score, the more relevant the keyword is.
 ``` bash
