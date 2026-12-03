@@ -8,9 +8,7 @@ for comparing text strings and identifying potential matches with slight variati
 
 Optimizations include:
 - Memory-efficient two-row approach instead of full matrix
-- Early termination for highly dissimilar strings
 - LRU caching for repeated calculations
-- Optimized algorithms for short strings
 """
 
 import functools
@@ -77,9 +75,7 @@ class Levenshtein:
         Calculate the optimized Levenshtein distance between two strings.
 
         This method implements an optimized Levenshtein algorithm with:
-        - Early termination for very different strings
         - Memory-efficient two-row approach
-        - Special handling for short strings
         - Result caching
 
         Args:
@@ -98,18 +94,10 @@ class Levenshtein:
         if len2 == 0:
             return len1
 
-        # Early termination: if difference in length is too large
-        if abs(len1 - len2) > max(len1, len2) * 0.7:
-            return max(len1, len2)
-
-        # Ensure seq1 is the shorter string for memory efficiency
-        if len1 > len2:
+        # The shorter string sets the width of both rows.
+        if len2 > len1:
             seq1, seq2 = seq2, seq1
             len1, len2 = len2, len1
-
-        # For very short strings, use simple recursive approach
-        if len1 <= 3:
-            return Levenshtein._simple_distance(seq1, seq2)
 
         previous_row = list(range(len2 + 1))
         current_row = [0] * (len2 + 1)
@@ -126,24 +114,3 @@ class Levenshtein:
             previous_row, current_row = current_row, previous_row
 
         return previous_row[len2]
-
-    @staticmethod
-    def _simple_distance(seq1: str, seq2: str) -> int:
-        """
-        Simple recursive distance calculation for very short strings.
-
-        More efficient than the matrix approach for strings with length <= 3.
-        """
-        if not seq1:
-            return len(seq2)
-        if not seq2:
-            return len(seq1)
-
-        if seq1[0] == seq2[0]:
-            return Levenshtein._simple_distance(seq1[1:], seq2[1:])
-
-        return 1 + min(
-            Levenshtein._simple_distance(seq1[1:], seq2),      # deletion
-            Levenshtein._simple_distance(seq1, seq2[1:]),      # insertion
-            Levenshtein._simple_distance(seq1[1:], seq2[1:])   # substitution
-        )

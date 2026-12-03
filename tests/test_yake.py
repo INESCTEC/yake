@@ -393,6 +393,8 @@ def test_levenshtein_distance():
 
     # Test one edit
     assert Levenshtein.distance("hello", "helo") == 1
+    assert Levenshtein.distance("abc", "abc123456789") == 9
+    assert Levenshtein.distance("abc123456789", "abc") == 9
 
 
 def test_levenshtein_ratio():
