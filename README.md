@@ -132,6 +132,8 @@ custom_th = TextHighlighter(
 
 ## Where to Find YAKE!
 
+- Rust users can use [yake-rust](https://github.com/quesurifn/yake-rust),
+  an independently maintained implementation with Python bindings.
 - 🌐 Online demo: [http://yake.inesctec.pt](http://yake.inesctec.pt)
 - 🔌 Documentation site: [https://oss.inesctec.pt/yake/](https://oss.inesctec.pt/yake/)
 - 📦 Python package: [https://github.com/INESCTEC/yake](https://github.com/INESCTEC/yake)
